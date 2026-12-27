@@ -43,14 +43,15 @@ namespace QM_RecycleHotKey.Mcm
                     If 'Amputate Without Weapon' is enabled, this option is ignored. The weapon priority is: Quick slots first, then items in backpack, sorted by price. Bones treated as if they have zero price. If there are multiple items with the same price, the weapon that is closest to the upper left of the storage will be used.
                     """,
                     "Allow Amputation Weapon From Inventory"),
-                
-                CreateConfigProperty(nameof(ModConfig.DoNoCloseWindowOnEmpty),
-                    """
-                    When using Take All, normally the game will close the window if the *current* tab is empty.  
-                    This option keeps the window open if there is more than one tab. Important for a recycling a corpse's body
-                    where recycling creates a new tabs because not all the items could fit in the user's inventory at the time.
-                    """,
-                    "Do Not Close Window On Empty"),
+
+                //TODO: Check this logic.  I think the game changed so it may do this correctly now.
+                //CreateConfigProperty(nameof(ModConfig.DoNoCloseWindowOnEmpty),
+                //    """
+                //    When using Take All, normally the game will close the window if the *current* tab is empty.  
+                //    This option keeps the window open if there is more than one tab. Important for a recycling a corpse's body
+                //    where recycling creates a new tabs because not all the items could fit in the user's inventory at the time.
+                //    """,
+                //    "Do Not Close Window On Empty"),
                 CreateConfigProperty(nameof(ModConfig.DoNotRecycleSpecialItems),
                     "Recycle will not recycle items in the DoNotRecycleItems list.",
                     "Do Not Recycle Special Items"),

@@ -27,18 +27,22 @@ namespace QM_RecycleHotKey.Patches
         {
             try
             {
+                if (!Input.anyKeyDown || Input.GetKey(KeyCode.Mouse0)) return;
 
-                if(!Input.anyKeyDown) return;
-
+                //Store the starting page so we can return to it if needed.
+                ActiveCorpseScreenPage startingPage = __instance._currentPage;
                 bool runRecycle = false;   //Will invoke the recycle functionality
+                bool runAmputate = false;  //Will invoke the amputate functionality
 
                 if (InputHelper.GetKeyDown(Plugin.Config.TakeAndRecyclePage))
                 {
                     runRecycle = true;
 
+                    //Take the items
+                    __instance.SetActivePage(ActiveCorpseScreenPage.Backpack);
+
                     if (__instance._takeAllButton.isActiveAndEnabled)
                     {
-
                         //The take all button checks the left button click, unlike the other click methods.
                         __instance._takeAllButton.OnPointerClick(
                             new PointerEventData(EventSystem.current)
@@ -53,46 +57,31 @@ namespace QM_RecycleHotKey.Patches
                 }
                 else if (InputHelper.GetKeyDown(Plugin.Config.AmputateKey))
                 {
-                    runRecycle = false;
+                    runAmputate = true;
                 }
-                else
+
+                if (runRecycle && Plugin.Config.RecycleAlsoAmputates)
+                {
+                    runAmputate = true;
+                }
+                if (runRecycle == false && runAmputate == false)
                 {
                     return;
                 }
 
                 if (runRecycle)
                 {
-                    if (__instance._disassemblyCorpseButton.isActiveAndEnabled)
-                    {
-                        __instance.DisassemblyButtonClick();
-                    }
+                    __instance.SetActivePage(ActiveCorpseScreenPage.Backpack);
+                    __instance.DisassemblyButtonClick(null, default);
                 }
 
-                if (!runRecycle || Plugin.Config.RecycleAlsoAmputates)
+                if (runAmputate)
                 {
-                    //Amputate
-                    if (__instance._bodyPartsButton.isActiveAndEnabled)
-                    {
-                        ActiveCorpseScreenPage startPage = __instance._currentPage;
-
-                        __instance._bodyPartsButton.OnPointerClick(null);
-
-                        if (__instance._disassemblyCorpseButton.isActiveAndEnabled)
-                        {
-                            __instance._disassemblyCorpseButton.OnPointerClick(null);
-                        }
-
-                        if (startPage != ActiveCorpseScreenPage.BodyParts)
-                        {
-                            //move back to backpack page.
-                            if (__instance._itemsButton.isActiveAndEnabled)
-                            {
-                                __instance._itemsButton.OnPointerClick(null);
-                            }
-                        }
-                    }
+                    __instance.SetActivePage(ActiveCorpseScreenPage.BodyParts);
+                    __instance.DisassemblyButtonClick(null, default);
                 }
 
+                ForceChangePage(__instance, startingPage);
             }
             catch (Exception ex)
             {
@@ -100,5 +89,23 @@ namespace QM_RecycleHotKey.Patches
             }
         }
 
+        /// <summary>
+        /// Forces a page change to the specified page.
+        /// </summary>
+        /// <param name="__instance">The instance of the CorpseInspectWindow.</param>
+        /// <param name="targetPage">The page to switch to.</param>
+        private static void ForceChangePage(CorpseInspectWindow __instance, ActiveCorpseScreenPage targetPage)
+        {
+            if (__instance._currentPage == targetPage) return;
+
+            if(__instance._currentPage == ActiveCorpseScreenPage.Backpack)
+            {
+                __instance._bodyPartsButton.Select(true);
+            }
+            else
+            {
+                __instance._itemsButton.Select(true);
+            }
+        }
     }
 }

@@ -32,6 +32,6 @@ namespace QM_RecycleHotKey.Patches.NoWeaponAmputation
         {
             //No weapon amputation is done
             IsAmputationRunning = false;
-        }   
+        }
     }
 }

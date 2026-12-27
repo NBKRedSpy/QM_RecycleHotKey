@@ -1,3 +1,6 @@
+# 2.4.1
+* Supports 1.1
+
 # 2.4.0
 * Changed amputation weapon search to *always* prefer bone knife.
 * Then an amputation anywhere, as the game does.
