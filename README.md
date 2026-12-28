@@ -2,9 +2,17 @@
 
 ![thumbnail icon](media/thumbnail.png)
 
+# Important X Key
+This mod and the game both have the X key mapped and it is recommended to change one of the keys to a different key.
 
-**New for 2.4.0**: The option to use amputation weapons in backpack now *always* searches for a bone knife first.  Backpack first, then in hand.  See `AllowAmputationWeaponFromInventory` in the [Configuration](#configuration) section for full info.
+The game's key is at Options -> Keybindings -> Switch Page (Inspect).
+This mod's key is at Mods -> Recycle and Amputate QoL -> "Recycle and take current page key"
 
+They can both be set to X, but pressing the key will will switch the inspect page *and* run the "take-all then recycle".  Which can be confusing.
+
+A workaround is being researched for better compatibility with how the game handles keys.
+
+# Docs
 All functionality is configurable. 
 
 This mod can optionally let the player use amputation weapons directly from their inventory, without needing to equip them. This feature is disabled by default.

@@ -1,7 +1,18 @@
 [h1]Quasimorph Recycle Hotkey[/h1]
 
 
-[b]New for 2.4.0[/b]: The option to use amputation weapons in backpack now [i]always[/i] searches for a bone knife first.  Backpack first, then in hand.  See [i]AllowAmputationWeaponFromInventory[/i] in the Configuration section for full info.
+[h1]Important X Key[/h1]
+
+This mod and the game both have the X key mapped and it is recommended to change one of the keys to a different key.
+
+The game's key is at Options -> Keybindings -> Switch Page (Inspect).
+This mod's key is at Mods -> Recycle and Amputate QoL -> "Recycle and take current page key"
+
+They can both be set to X, but pressing the key will will switch the inspect page [i]and[/i] run the "take-all then recycle".  Which can be confusing.
+
+A workaround is being researched for better compatibility with how the game handles keys.
+
+[h1]Docs[/h1]
 
 All functionality is configurable.
 
